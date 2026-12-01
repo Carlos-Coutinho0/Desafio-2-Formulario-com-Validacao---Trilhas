@@ -30,30 +30,63 @@ body {
 }
 
 .registration-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: start;
-  width: min(824px, calc(100% - 24px));
-  margin: 26px auto 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
 }
 
 .registration-panel {
   min-width: 0;
-  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(24px, 5vw, 72px);
   background-color: var(--color-surface);
+}
+
+.registration-header,
+.registration-form {
+  width: min(100%, 430px);
 }
 
 .registration-art {
   min-width: 0;
+  min-height: 100vh;
+  background-color: var(--color-brand-blue);
 }
 
 .registration-art img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 537 / 720;
+  height: 100vh;
   object-fit: contain;
-  object-position: center top;
+  object-position: center;
+  clip-path: inset(2px);
+}
+
+@media (max-width: 760px) {
+  .registration-page {
+    flex-direction: column;
+  }
+
+  .registration-art {
+    order: -1;
+  }
+
+  .registration-panel {
+    padding: 32px 20px;
+  }
+
+  .registration-art {
+    min-height: 280px;
+  }
+
+  .registration-art img {
+    height: min(70vh, 420px);
+    margin: 0 auto;
+  }
 }
 
 .registration-header h1 {
