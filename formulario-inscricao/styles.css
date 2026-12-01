@@ -108,6 +108,15 @@ body {
   color: var(--color-text-muted);
 }
 
+.error-message {
+  color: #d93025;
+  font-size: var(--font-size-label);
+}
+
+.error-message:empty {
+  display: none;
+}
+
 .form-field select {
   cursor: pointer;
 }

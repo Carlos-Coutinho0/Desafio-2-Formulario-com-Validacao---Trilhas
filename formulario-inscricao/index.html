@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Formulário de inscrição</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
   </head>
+  
   <body>
     <main class="registration-page">
       <section class="registration-panel" aria-labelledby="registration-title">
@@ -13,7 +15,7 @@
           <h1 id="registration-title">Formulário de inscrição</h1>
           <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
         </header>
-        <form class="registration-form" aria-labelledby="registration-title">
+        <form class="registration-form" aria-labelledby="registration-title" novalidate>
           <fieldset>
             <legend>Informações do participante</legend>
 
@@ -25,11 +27,13 @@
             <div class="form-field">
               <label for="birth-date">Data de nascimento</label>
               <input id="birth-date" name="birth-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" autocomplete="bday">
+              <span class="error-message" id="birth-date-error"></span>
             </div>
 
             <div class="form-field">
               <label for="cpf">CPF</label>
               <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off">
+              <span class="error-message" id="cpf-error"></span>
             </div>
 
             <div class="form-field">
@@ -44,11 +48,13 @@
             <div class="form-field">
               <label for="email">E-mail</label>
               <input id="email" name="email" type="email" autocomplete="email">
+              <span class="error-message" id="email-error"></span>
             </div>
 
             <div class="form-field">
               <label for="phone">Telefone</label>
               <input id="phone" name="phone" type="tel" autocomplete="tel">
+              <span class="error-message" id="phone-error"></span>
             </div>
           </fieldset>
 
@@ -62,7 +68,7 @@
 
           <div class="form-actions">
             <button class="button button-secondary" type="button">Cancelar</button>
-            <button class="button button-primary" type="button">Fazer inscrição</button>
+            <button class="button button-primary" type="submit">Fazer inscrição</button>
           </div>
         </form>
       </section>
